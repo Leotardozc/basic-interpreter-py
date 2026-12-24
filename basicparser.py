@@ -1715,7 +1715,7 @@ class BASICParser:
             self.__consume(Token.RIGHTPAREN)
 
             try:
-                return instring[-chars:]
+                return instring[max(len(instring) - chars, 0):]
 
             except TypeError:
                 raise TypeError("Invalid type supplied to RIGHT$ in line " +
